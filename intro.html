@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pokémon Intro</title>
+  <link rel="stylesheet" href="loading.css">
+</head>
+<body>
+  <section id="loading-phase" class="center" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <div class="masterball" aria-hidden="true">
+      <div class="top"></div>
+      <div class="bottom"></div>
+      <div class="band"></div>
+      <div class="button"></div>
+    </div>
+    <div class="loading-text" style="margin-top:20px">Initializing...</div>
+  </section>
+
+  <section id="hero" class="hero" style="opacity:0;transition:opacity 1s ease">
+    <div style="text-align:center">
+      <h1 class="hero-title">Welcome to Pokémon</h1>
+      <p class="hero-subtitle">Catch 'em all</p>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-visual">
+        <div class="voltorb-spinner" aria-hidden="true">
+          <div class="voltorb">
+            <div class="smile"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-text">
+        <h2>Voltorb</h2>
+        <p>
+          A round Pokémon with a treacherous temperament. Said to become incandescent and violent if it is exposed to or approaches high voltages. It rolls away in fear if it senses a storm approaching.
+        </p>
+        <div class="hero-cta">
+          <a class="btn primary" href="index.html">Explore Pokémon</a>
+          <a class="btn" href="index.html">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Phase 1: Loading with Master Ball
+    const loadingPhase = document.getElementById('loading-phase');
+    const heroPhase = document.getElementById('hero');
+
+    // After 2.5 seconds, transition to hero section
+    setTimeout(() => {
+      // Fade out loading
+      loadingPhase.style.opacity = '0';
+      loadingPhase.style.transition = 'opacity 0.8s ease';
+      loadingPhase.style.pointerEvents = 'none';
+
+      // Fade in hero
+      heroPhase.style.opacity = '1';
+    }, 2500);
+
+    // Hide loading section after fade
+    setTimeout(() => {
+      loadingPhase.style.display = 'none';
+    }, 3300);
+  </script>
+</body>
+</html>
